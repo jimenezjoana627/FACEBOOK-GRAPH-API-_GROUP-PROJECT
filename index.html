@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facebook Graph API Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top-bar">
+    <div class="title">
+      <img src="https://static.xx.fbcdn.net/rsrc.php/yi/r/Tf8-t0u3n4j.svg" alt="Facebook" class="logo">
+      <div>
+        <h1>Graph API Explorer</h1>
+        <p class="subtitle">Client-side demo using the Facebook Graph API v24.0</p>
+      </div>
+    </div>
+    <a class="doc-link" href="https://developers.facebook.com/docs/graph-api/" target="_blank" rel="noreferrer">Docs</a>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>Access</h2>
+      <p class="hint">
+        Use a valid User access token with the permissions needed for the endpoints below.
+        Never ship real tokens to production code.
+      </p>
+      <label class="field">
+        <span>Access Token</span>
+        <input id="token" type="password" autocomplete="off" placeholder="EAAG...">
+      </label>
+      <label class="field">
+        <span>User ID (use &quot;me&quot; for the signed-in user)</span>
+        <input id="userId" type="text" value="me">
+      </label>
+    </section>
+
+    <section class="panel">
+      <h2>Requests</h2>
+      <div class="actions">
+        <button id="btnProfile">Get Profile</button>
+        <button id="btnPosts">Get Recent Posts</button>
+        <button id="btnClear" class="ghost">Clear Output</button>
+      </div>
+      <div class="hint small">
+        Profile fields: id, name, profile picture, link. Posts: id, message, created_time (latest 5).
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Response</h2>
+        <span id="status" class="status idle">Idle</span>
+      </div>
+      <pre id="output" class="output">// Responses appear here...</pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Client-only demo. Ensure CORS is allowed and your token has the right permissions.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
